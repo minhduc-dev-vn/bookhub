@@ -20,7 +20,7 @@
                       value="org.postgresql.Driver"/>
 
             <property name="jakarta.persistence.jdbc.url"
-                      value="jdbc:postgresql://localhost:5433/bookhub"/>
+                      value="jdbc:postgresql://localhost:5432/bookhub"/>
 
             <property name="jakarta.persistence.jdbc.user"
                       value="postgres"/>
