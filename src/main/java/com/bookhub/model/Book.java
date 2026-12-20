@@ -15,7 +15,7 @@ public class Book implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "book_id")
-    private int id;
+    private int bookId;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "category_id", nullable = false)
@@ -73,7 +73,7 @@ public class Book implements Serializable {
         this.category = category;
         this.isbn = isbn;
         this.title = title;
-        this.price = price;
+        setPrice(price);
         setStockQuantity(stockQuantity);
         this.description = description;
         this.coverImage = coverImage;
@@ -84,12 +84,12 @@ public class Book implements Serializable {
 
     //GETTERS & SETTERS
 
-    public int getId() {
-        return id;
+    public int getBookId() {
+        return bookId;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setBookId(int bookId) {
+        this.bookId = bookId;
     }
 
     public Category getCategory() {
@@ -121,6 +121,10 @@ public class Book implements Serializable {
     }
 
     public void setPrice(BigDecimal price) {
+        if (price == null || price.signum() < 0) {
+            throw new IllegalArgumentException("Invalid book price");
+        }
+
         this.price = price;
     }
 
