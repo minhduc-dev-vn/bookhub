@@ -74,10 +74,13 @@ public class BookDAO {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         try {
             String qString = "select b from Book b " +
-                    "where b.isbn like :isbn";
+                    "where b.isbn = :isbn";
+            ;
             TypedQuery<Book> q = em.createQuery(qString, Book.class);
-            q.setParameter("isbn", "%" + isbn + "%");
+            q.setParameter("isbn", isbn);
             return q.getSingleResult();
+        } catch (NoResultException e) {
+            return null;
         } finally {
             em.close();
         }
@@ -205,7 +208,7 @@ public class BookDAO {
 
             String qString = "UPDATE Book b "
                     + "SET b.stockQuantity = b.stockQuantity + :quantity "
-                    + "WHERE b.id = :bookId "
+                    + "WHERE b.bookId = :bookId "
                     + "AND b.stockQuantity + :quantity >= 0";
 
             Query q = em.createQuery(qString);

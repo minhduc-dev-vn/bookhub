@@ -4,6 +4,7 @@ import com.bookhub.model.Specification;
 import com.bookhub.util.DBUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.NoResultException;
 import jakarta.persistence.TypedQuery;
 
 import java.util.List;
@@ -56,11 +57,19 @@ public class SpecificationDAO {
 
     public static Specification selectSpecificationById(int specificationId) {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
+
         try {
-            String qString = "select s from Specification s " +
-                            "where s.specificationId = :specificationId";
-            TypedQuery<Specification> q = em.createQuery(qString, Specification.class);
+            String qString = "select s from Specification s "
+                    + "where s.specificationId = :specificationId";
+
+            TypedQuery<Specification> q =
+                    em.createQuery(qString, Specification.class);
+
+            q.setParameter("specificationId", specificationId);
+
             return q.getSingleResult();
+        } catch (NoResultException e) {
+            return null;
         } finally {
             em.close();
         }
@@ -71,7 +80,7 @@ public class SpecificationDAO {
 
         try {
             String qString = "select s from Specification s "
-                    + "where s.book.id = :bookId";
+                    + "where s.book.bookId = :bookId";
 
             TypedQuery<Specification> q =
                     em.createQuery(qString, Specification.class);
