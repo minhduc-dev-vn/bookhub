@@ -4,9 +4,10 @@ import com.bookhub.dao.BookDAO;
 import com.bookhub.dao.CategoryDAO;
 import com.bookhub.model.Category;
 
+import java.util.List;
+
 public class CategoryService {
 
-    //Trước khi thêm thể loại, kiểm tra đối tượng và tên thể loại có hợp lệ k
     public static void addCategory(Category category) {
         if (category == null) {
             throw new IllegalArgumentException("Category is null");
@@ -21,7 +22,6 @@ public class CategoryService {
         CategoryDAO.insert(category);
     }
 
-    //Kiểm tra thể loại có tồn tại hay k khi update
     public static void updateCategory(Category category) {
         if (category == null) {
             throw new IllegalArgumentException("Category is null");
@@ -43,7 +43,6 @@ public class CategoryService {
         CategoryDAO.update(category);
     }
 
-    //Kiểm tra thể loại có tồn tại hay k, nếu có thì kiểm tra có sách thuộc thể loại k
     public static void deleteCategory(int categoryId) {
         Category category = CategoryDAO.selectById(categoryId);
 
@@ -60,5 +59,13 @@ public class CategoryService {
         }
 
         CategoryDAO.delete(category);
+    }
+
+    public static Category getCategoryById(int categoryId) {
+        return CategoryDAO.selectById(categoryId);
+    }
+
+    public static List<Category> getAllCategories() {
+        return CategoryDAO.selectAllCategories();
     }
 }

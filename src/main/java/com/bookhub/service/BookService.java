@@ -216,6 +216,14 @@ public class BookService {
     }
 
     public static void updateStock(int bookId, int quantity) {
+        if (bookId <= 0) {
+            throw new IllegalArgumentException("Invalid book ID");
+        }
+
+        if (quantity == 0) {
+            throw new IllegalArgumentException("Invalid quantity");
+        }
+
         BookDAO.updateStock(bookId, quantity);
     }
 

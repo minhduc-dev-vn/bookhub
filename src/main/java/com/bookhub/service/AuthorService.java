@@ -4,6 +4,8 @@ import com.bookhub.dao.AuthorDAO;
 import com.bookhub.dao.BookDAO;
 import com.bookhub.model.Author;
 
+import java.util.List;
+
 public class AuthorService {
     public static void addAuthor(Author author) {
         if(author == null) {
@@ -49,5 +51,13 @@ public class AuthorService {
         }
 
         AuthorDAO.delete(author);
+    }
+
+    public static Author getAuthorById(int authorId) {
+        return AuthorDAO.selectById(authorId);
+    }
+
+    public static List<Author> getAllAuthor() {
+        return AuthorDAO.selectAllAuthors();
     }
 }

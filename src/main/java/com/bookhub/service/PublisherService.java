@@ -3,7 +3,6 @@ package com.bookhub.service;
 import com.bookhub.dao.BookDAO;
 import com.bookhub.dao.PublisherDAO;
 import com.bookhub.model.Publisher;
-import com.bookhub.model.Specification;
 
 import java.util.List;
 
