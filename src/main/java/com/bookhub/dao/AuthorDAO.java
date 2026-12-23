@@ -21,6 +21,7 @@ public class AuthorDAO {
         catch(Exception e) {
             System.out.println(e);
             trans.rollback();
+            throw e;
         }
         finally {
             em.close();
@@ -37,6 +38,7 @@ public class AuthorDAO {
         } catch (Exception e) {
             System.out.println(e);
             trans.rollback();
+            throw e;
         } finally {
             em.close();
         }
@@ -52,6 +54,7 @@ public class AuthorDAO {
         } catch (Exception e) {
             System.out.println(e);
             trans.rollback();
+            throw e;
         } finally {
             em.close();
         }

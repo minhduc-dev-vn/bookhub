@@ -21,6 +21,7 @@ public class CategoryDAO {
         } catch (Exception e) {
             System.out.println(e);
             trans.rollback();
+            throw e;
         } finally {
             em.close();
         }
@@ -36,6 +37,7 @@ public class CategoryDAO {
         } catch (Exception e) {
             System.out.println(e);
             trans.rollback();
+            throw e;
         } finally {
             em.close();
         }
@@ -51,6 +53,7 @@ public class CategoryDAO {
         } catch (Exception e) {
             System.out.println(e);
             trans.rollback();
+            throw e;
         } finally {
             em.close();
         }

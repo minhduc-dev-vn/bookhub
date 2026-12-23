@@ -21,6 +21,7 @@ public class PublisherDAO {
         } catch (Exception e) {
             System.out.println(e);
             trans.rollback();
+            throw e;
         } finally {
             em.close();
         }
@@ -37,6 +38,7 @@ public class PublisherDAO {
         } catch (Exception e) {
             System.out.println(e);
             trans.rollback();
+            throw e;
         } finally {
             em.close();
         }
@@ -53,6 +55,7 @@ public class PublisherDAO {
         } catch (Exception e) {
             System.out.println(e);
             trans.rollback();
+            throw e;
         } finally {
             em.close();
         }

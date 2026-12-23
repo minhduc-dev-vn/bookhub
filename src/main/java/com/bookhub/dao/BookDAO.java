@@ -20,6 +20,7 @@ public class BookDAO {
         } catch (Exception e) {
             System.out.println(e);
             trans.rollback();
+            throw e;
         } finally {
             em.close();
         }
@@ -35,6 +36,7 @@ public class BookDAO {
         } catch (Exception e) {
             System.out.println(e);
             trans.rollback();
+            throw e;
         } finally {
             em.close();
         }
@@ -50,6 +52,7 @@ public class BookDAO {
         } catch (Exception e) {
             System.out.println(e);
             trans.rollback();
+            throw e;
         } finally {
             em.close();
         }
