@@ -143,8 +143,6 @@ public class AdminCategoryServlet extends HttpServlet {
         request.getSession().setAttribute("successMessage", successMessage);
 
         response.sendRedirect(request.getContextPath() + "/admin/categories");
-
-        response.sendRedirect(request.getContextPath() + "/admin/categories");
     }
 
     private void showList(HttpServletRequest request,
