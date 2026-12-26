@@ -21,6 +21,8 @@ public class BookService {
             throw new IllegalArgumentException("Invalid ISBN");
         }
 
+        book.setIsbn(book.getIsbn().strip());
+
         if (BookDAO.selectByIsbn(book.getIsbn()) != null) {
             throw new IllegalArgumentException("ISBN already exists");
         }
@@ -83,6 +85,8 @@ public class BookService {
         if (book.getIsbn() == null || book.getIsbn().isBlank()) {
             throw new IllegalArgumentException("Invalid ISBN");
         }
+
+        book.setIsbn(book.getIsbn().strip());
 
         Book existingBook = BookDAO.selectByIsbn(book.getIsbn());
 

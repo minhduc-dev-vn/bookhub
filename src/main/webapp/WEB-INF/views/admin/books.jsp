@@ -264,12 +264,35 @@
 
                                     <td>
 
-                                        <a class="admin-btn-outline admin-btn-sm"
-                                           href="${url}?action=edit&amp;bookId=${book.bookId}">
+                                        <form class="admin-actions-inline"
+                                              method="post"
+                                              action="${url}"
+                                              data-title="${fn:escapeXml(book.title)}"
+                                              onsubmit="return confirm('Xóa sách “' + this.dataset.title + '” không?')">
 
-                                            Chỉnh sửa
+                                            <a class="admin-btn-outline admin-btn-sm"
+                                               href="${url}?action=edit&amp;bookId=${book.bookId}">
 
-                                        </a>
+                                                Chỉnh sửa
+
+                                            </a>
+
+                                            <input type="hidden"
+                                                   name="action"
+                                                   value="delete">
+
+                                            <input type="hidden"
+                                                   name="bookId"
+                                                   value="${book.bookId}">
+
+                                            <button type="submit"
+                                                    class="admin-btn-soft-danger admin-btn-sm">
+
+                                                Xóa
+
+                                            </button>
+
+                                        </form>
 
                                     </td>
 

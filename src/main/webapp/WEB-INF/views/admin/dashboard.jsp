@@ -215,8 +215,10 @@
                                     </td>
                                     <td>
                                         <a class="admin-btn-outline admin-btn-sm"
-                                           href="${pageContext.request.contextPath}/admin/books?action=edit&amp;id=${bk.bookId}">
+                                           href="${pageContext.request.contextPath}/admin/stock?action=edit&amp;bookId=${bk.bookId}">
+
                                             Cập nhật tồn
+
                                         </a>
                                     </td>
                                 </tr>
