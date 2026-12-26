@@ -14,7 +14,6 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,13 +42,7 @@ public class BookServlet extends HttpServlet {
                     showList(request, response, BookService.searchBooksByTitle(title));
                     break;
                 case "category":
-                    int categoryId;
-                    try {
-                        categoryId = readId(request, "categoryId");
-                    } catch (IllegalArgumentException e) {
-                        response.sendError(HttpServletResponse.SC_BAD_REQUEST);
-                        return;
-                    }
+                    int categoryId= readId(request, "categoryId");
 
                     Category category = CategoryService.getCategoryById(categoryId);
 
@@ -61,14 +54,7 @@ public class BookServlet extends HttpServlet {
                     showList(request, response, BookService.getBooksByCategory(category));
                     break;
                 case "author":
-                    int authorId;
-
-                    try {
-                        authorId = readId(request, "authorId");
-                    } catch (IllegalArgumentException e) {
-                        response.sendError(HttpServletResponse.SC_BAD_REQUEST);
-                        return;
-                    }
+                    int authorId = readId(request, "authorId");
 
                     showList(request, response, BookService.getBooksByAuthor(authorId));
                     break;
@@ -91,16 +77,8 @@ public class BookServlet extends HttpServlet {
                     showList(request, response, BookService.getBooksByPublisher(publisher));
                     break;
                 case "price":
-                    BigDecimal min;
-                    BigDecimal max;
-
-                    try {
-                        min = readPrice(request, "min");
-                        max = readPrice(request, "max");
-                    } catch (IllegalArgumentException e) {
-                        response.sendError(HttpServletResponse.SC_BAD_REQUEST);
-                        return;
-                    }
+                    BigDecimal min = readPrice(request, "min");
+                    BigDecimal max = readPrice(request, "max");
 
                     showList(request, response, BookService.getBooksByPrice(min, max));
                     break;
@@ -115,15 +93,9 @@ public class BookServlet extends HttpServlet {
                     }
 
                     showList(request, response, results);
+                    break;
                 case "detail":
-                    int bookId;
-
-                    try {
-                        bookId = readId(request, "bookId");
-                    } catch (IllegalArgumentException e) {
-                        response.sendError(HttpServletResponse.SC_BAD_REQUEST);
-                        return;
-                    }
+                    int bookId = readId(request, "bookId");
 
                     Book book = BookService.getBookById(bookId);
 
