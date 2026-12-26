@@ -27,9 +27,17 @@ public class AdminFilter extends HttpFilter {
         if (currentUser == null) {
             HttpSession targetSession = request.getSession(true);
             if ("GET".equalsIgnoreCase(request.getMethod())) {
+
+                String target = request.getRequestURI();
+                String query = request.getQueryString();
+
+                if (query != null && !query.isEmpty()) {
+                    target += "?" + query;
+                }
+
                 targetSession.setAttribute(
                         AuthenticationFilter.SESSION_REDIRECT_KEY,
-                        request.getRequestURI()
+                        target
                 );
             }
             response.sendRedirect(request.getContextPath() + "/login");
