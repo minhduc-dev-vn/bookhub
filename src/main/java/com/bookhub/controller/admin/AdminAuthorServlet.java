@@ -2,6 +2,7 @@ package com.bookhub.controller.admin;
 
 import com.bookhub.model.Author;
 import com.bookhub.service.AuthorService;
+import com.bookhub.service.BookService;
 import jakarta.persistence.PersistenceException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -11,6 +12,8 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 @WebServlet("/admin/authors")
 public class AdminAuthorServlet extends HttpServlet {
@@ -123,6 +126,22 @@ public class AdminAuthorServlet extends HttpServlet {
             return;
         }
 
+        String successMessage = null;
+
+        switch (action) {
+            case "insert":
+                successMessage = "Đã thêm tác giả thành công.";
+                break;
+            case "update":
+                successMessage = "Đã lưu thay đổi.";
+                break;
+            case "delete":
+                successMessage = "Đã xóa tác giả thành công.";
+                break;
+        }
+
+        request.getSession().setAttribute("successMessage", successMessage);
+
         response.sendRedirect(request.getContextPath() + "/admin/authors");
 
     }
@@ -132,7 +151,16 @@ public class AdminAuthorServlet extends HttpServlet {
         throws ServletException, IOException {
         List<Author> authors = AuthorService.getAllAuthor();
 
+        Map<Integer, Long> bookCounts = new HashMap<>();
+
+        for (Author author : authors) {
+            int authorId = author.getAuthorId();
+            long count = BookService.countBooksByAuthor(authorId);
+            bookCounts.put(authorId, count);
+        }
+
         request.setAttribute("authors", authors);
+        request.setAttribute("bookCounts", bookCounts);
 
         request.getRequestDispatcher("/WEB-INF/views/admin/authors.jsp").forward(request, response);
     }

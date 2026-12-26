@@ -144,6 +144,22 @@ public class AdminBookServlet extends HttpServlet {
             return;
         }
 
+        String successMessage = null;
+
+        switch (action) {
+            case "insert":
+                successMessage = "Đã thêm sách thành công.";
+                break;
+            case "update":
+                successMessage = "Đã cập nhật thông tin sách.";
+                break;
+            case "delete":
+                successMessage = "Đã xóa sách thành công.";
+                break;
+        }
+
+        request.getSession().setAttribute("bookSuccess", successMessage);
+
         response.sendRedirect(request.getContextPath() + "/admin/books");
     }
 

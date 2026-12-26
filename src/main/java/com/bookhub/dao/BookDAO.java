@@ -77,9 +77,10 @@ public class BookDAO {
     public static Book selectByIsbn(String isbn) {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         try {
-            String qString = "select b from Book b " +
+            String qString = "select distinct b from Book b " +
+                    "left join fetch b.authors " +
                     "where b.isbn = :isbn";
-            ;
+
             TypedQuery<Book> q = em.createQuery(qString, Book.class);
             q.setParameter("isbn", isbn);
             return q.getSingleResult();
@@ -94,7 +95,9 @@ public class BookDAO {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
 
         try {
-            String qString = "select b from Book b";
+            String qString = "select distinct b from Book b " +
+                    "left join fetch b.authors " +
+                    "order by b.bookId desc";
             TypedQuery<Book> q = em.createQuery(qString, Book.class);
             return q.getResultList();
         } finally {
@@ -107,8 +110,9 @@ public class BookDAO {
     public static List<Book> searchBooksByTitle(String title) {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         try {
-            String qString = "select b from Book b " +
-                            "where b.title like :title";
+            String qString = "select distinct b from Book b " +
+                    "left join fetch b.authors " +
+                    "where lower(b.title) like lower(:title)";
             TypedQuery<Book> q = em.createQuery(qString, Book.class);
             q.setParameter("title", "%" + title + "%");
             return q.getResultList();
@@ -120,7 +124,8 @@ public class BookDAO {
     public static List<Book> selectBooksByCategory(Category category) {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         try {
-            String qString = "select b from Book b " +
+            String qString = "select distinct b from Book b " +
+                    "left join fetch b.authors " +
                     "where b.category = :category";
             TypedQuery<Book> q = em.createQuery(qString, Book.class);
             q.setParameter("category", category);
@@ -134,8 +139,9 @@ public class BookDAO {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         try {
             String qString = "select distinct b from Book b " +
-                            "join b.authors a " +
-                            "where a.authorId = :authorId";
+                    "join b.authors a " +
+                    "left join fetch b.authors " +
+                    "where a.authorId = :authorId";
             TypedQuery<Book> q = em.createQuery(qString, Book.class);
             q.setParameter("authorId", authorId);
             return q.getResultList();
@@ -148,6 +154,7 @@ public class BookDAO {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         try {
             String qString = "select distinct b from Book b " +
+                    "left join fetch b.authors " +
                     "where b.publisher = :publisher";
             TypedQuery<Book> q = em.createQuery(qString, Book.class);
             q.setParameter("publisher", publisher);
@@ -161,6 +168,7 @@ public class BookDAO {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         try {
             String qString = "select distinct b from Book b " +
+                    "left join fetch b.authors " +
                     "where b.price between :min and :max";
             TypedQuery<Book> q = em.createQuery(qString, Book.class);
             q.setParameter("min", min);

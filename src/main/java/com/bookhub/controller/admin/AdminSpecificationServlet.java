@@ -177,6 +177,22 @@ public class AdminSpecificationServlet extends HttpServlet {
             return;
         }
 
+        String successMessage = null;
+
+        switch (action) {
+            case "insert":
+                successMessage = "Đã thêm thông số thành công.";
+                break;
+            case "update":
+                successMessage = "Đã cập nhật thông số thành công.";
+                break;
+            case "delete":
+                successMessage = "Đã xóa thông số thành công.";
+                break;
+        }
+
+        request.getSession().setAttribute("specificationSuccess", successMessage);
+
         response.sendRedirect(request.getContextPath() + "/admin/specifications?bookId=" + bookId);
     }
 
@@ -207,7 +223,7 @@ public class AdminSpecificationServlet extends HttpServlet {
         request.setAttribute("specification", specification);
         request.setAttribute("formAction", formAction);
 
-        request.getRequestDispatcher("/WEB-INF/views/admin/admin/specification-form.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/specification-form.jsp").forward(request, response);
     }
 
 

@@ -2,6 +2,7 @@ package com.bookhub.controller.admin;
 
 import com.bookhub.model.Category;
 import com.bookhub.service.CategoryService;
+import com.bookhub.service.BookService;
 import jakarta.persistence.PersistenceException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -11,6 +12,8 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 @WebServlet("/admin/categories")
 public class AdminCategoryServlet extends HttpServlet {
@@ -123,6 +126,24 @@ public class AdminCategoryServlet extends HttpServlet {
             return;
         }
 
+        String successMessage = null;
+
+        switch (action) {
+            case "insert":
+                successMessage = "Đã thêm thể loại thành công.";
+                break;
+            case "update":
+                successMessage = "Đã lưu thay đổi.";
+                break;
+            case "delete":
+                successMessage = "Đã xóa thể loại thành công.";
+                break;
+        }
+
+        request.getSession().setAttribute("successMessage", successMessage);
+
+        response.sendRedirect(request.getContextPath() + "/admin/categories");
+
         response.sendRedirect(request.getContextPath() + "/admin/categories");
     }
 
@@ -131,7 +152,16 @@ public class AdminCategoryServlet extends HttpServlet {
         throws ServletException, IOException {
         List<Category> categories = CategoryService.getAllCategories();
 
+        Map<Integer, Long> bookCounts = new HashMap<>();
+
+        for (Category category : categories) {
+            int categoryId = category.getCategoryId();
+            long count = BookService.countBooksByCategory(categoryId);
+            bookCounts.put(categoryId, count);
+        }
+
         request.setAttribute("categories", categories);
+        request.setAttribute("bookCounts", bookCounts);
 
         request.getRequestDispatcher("/WEB-INF/views/admin/categories.jsp").forward(request, response);
     }

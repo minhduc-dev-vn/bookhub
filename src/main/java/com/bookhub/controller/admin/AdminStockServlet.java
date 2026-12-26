@@ -110,6 +110,11 @@ public class AdminStockServlet extends HttpServlet {
             return;
         }
 
+        request.getSession().setAttribute(
+                "stockSuccess",
+                "Cập nhật tồn kho thành công."
+        );
+
         response.sendRedirect(request.getContextPath() + "/admin/stock");
     }
 

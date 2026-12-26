@@ -16,19 +16,32 @@
                 </span>
             </a>
 
-            <form class="bh-search-form" action="${pageContext.request.contextPath}/books" method="get">
+            <form class="bh-search-form"
+                  action="${pageContext.request.contextPath}/books"
+                  method="get">
+
+                <input type="hidden"
+                       name="action"
+                       value="search">
+
                 <input class="bh-search-input"
                        type="text"
-                       name="keyword"
-                       value="<c:out value='${param.keyword}' />"
+                       name="title"
+                       value="<c:out value='${param.title}'/>"
                        placeholder="Bạn tìm sách gì?"
-                       maxlength="120" />
-                <button class="bh-search-btn" type="submit" aria-label="Tìm kiếm">
+                       maxlength="120">
+
+                <button class="bh-search-btn"
+                        type="submit"
+                        aria-label="Tìm kiếm">
+
                     <img src="${pageContext.request.contextPath}/assets/icons/icon-search.svg"
                          width="20"
                          height="20"
-                         alt="" />
+                         alt="">
+
                 </button>
+
             </form>
 
             <div class="bh-header-actions">
