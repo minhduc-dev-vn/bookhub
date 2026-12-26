@@ -21,7 +21,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-@WebServlet("admin/books")
+@WebServlet("/admin/books")
 public class AdminBookServlet extends HttpServlet {
 
     @Override
@@ -118,13 +118,14 @@ public class AdminBookServlet extends HttpServlet {
 
                     readBookForm(request, book);
 
-                    BookService.addBook(book);
+                    BookService.updateBook(book);
                     break;
                 case "delete":
                     BookService.deleteBook(bookId);
                     break;
                 default:
                     response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+                    return;
             }
         } catch (IllegalArgumentException e) {
             error = e.getMessage();
@@ -190,8 +191,13 @@ public class AdminBookServlet extends HttpServlet {
         book.setDescription(request.getParameter("description"));
         book.setCoverImage(request.getParameter("coverImage"));
 
-        BigDecimal price = new BigDecimal(request.getParameter("price"));
-        book.setPrice(price);
+        String price = request.getParameter("price");
+
+        if (price == null || price.isBlank()) {
+            throw new IllegalArgumentException("Price is required");
+        }
+
+        book.setPrice(new BigDecimal(price));
 
         int categoryId = Integer.parseInt(request.getParameter("categoryId"));
 

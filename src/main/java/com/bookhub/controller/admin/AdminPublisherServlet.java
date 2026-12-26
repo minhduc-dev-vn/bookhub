@@ -45,10 +45,11 @@ public class AdminPublisherServlet extends HttpServlet {
                 Publisher publisher = PublisherService.getPublisherById(publisherId);
 
                 if(publisher == null) {
-                    response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+                    response.sendError(HttpServletResponse.SC_NOT_FOUND);
                     return;
                 }
                 showForm(request, response, publisher, "update");
+                break;
             default:
                 response.sendError(HttpServletResponse.SC_BAD_REQUEST);
         }
@@ -107,9 +108,9 @@ public class AdminPublisherServlet extends HttpServlet {
                     response.sendError(HttpServletResponse.SC_BAD_REQUEST);
                     return;
             }
-        } catch (PersistenceException e) {
-            error = e.getMessage();
         } catch (IllegalArgumentException e) {
+            error = e.getMessage();
+        } catch (PersistenceException e) {
             log("Publisher operation faild", e);
             error = "Unable to save changes. Please try again";
         }
@@ -121,9 +122,10 @@ public class AdminPublisherServlet extends HttpServlet {
             } else {
                 showList(request, response);
             }
+            return;
         }
 
-        response.sendRedirect(request.getContextPath() + "/admin/publisher");
+        response.sendRedirect(request.getContextPath() + "/admin/publishers");
     }
 
     private void showList(HttpServletRequest request,
@@ -131,7 +133,7 @@ public class AdminPublisherServlet extends HttpServlet {
         throws ServletException, IOException {
         List<Publisher> publishers = PublisherService.getAllPublishers();
 
-        request.setAttribute("publisher", publishers);
+        request.setAttribute("publishers", publishers);
 
         request.getRequestDispatcher("/WEB-INF/views/admin/publisher/list.jsp").forward(request, response);
     }

@@ -47,7 +47,6 @@ public class AuthorDAO {
     public static void delete(Author author) {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         EntityTransaction trans = em.getTransaction();
-        trans.begin();
         try {
             trans.begin();
             em.remove(em.merge(author));

@@ -54,6 +54,7 @@ public class AdminStockServlet extends HttpServlet {
                     return;
                 }
                 showForm(request, response, book);
+                break;
             default:
                 response.sendError(HttpServletResponse.SC_BAD_REQUEST);
         }

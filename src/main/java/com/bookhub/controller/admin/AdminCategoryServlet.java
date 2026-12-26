@@ -49,6 +49,7 @@ public class AdminCategoryServlet extends HttpServlet {
                 }
 
                 showForm(request, response, category, "update");
+                break;
             default:
                 response.sendError(HttpServletResponse.SC_BAD_REQUEST);
         }

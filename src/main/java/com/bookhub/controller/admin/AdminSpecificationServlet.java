@@ -53,7 +53,14 @@ public class AdminSpecificationServlet extends HttpServlet {
                 showForm(request, response, book, newSpecification, "insert");
                 break;
             case "edit":
-                int specificationId = readId(request, "specificationId");
+                int specificationId;
+
+                try {
+                    specificationId = readId(request, "specificationId");
+                } catch (IllegalArgumentException e) {
+                    response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+                    return;
+                }
 
                 Specification specification = SpecificationService.getSpecificationById(specificationId);
 
@@ -93,7 +100,7 @@ public class AdminSpecificationServlet extends HttpServlet {
                 specificationId = readId(request, "specificationId");
             }
         } catch (IllegalArgumentException e) {
-            response.sendError(HttpServletResponse.SC_NOT_FOUND);
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
 
@@ -200,7 +207,7 @@ public class AdminSpecificationServlet extends HttpServlet {
         request.setAttribute("specification", specification);
         request.setAttribute("formAction", formAction);
 
-        request.getRequestDispatcher("WEB-INF/views/admin/specification/form.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/specification/form.jsp").forward(request, response);
     }
 
 

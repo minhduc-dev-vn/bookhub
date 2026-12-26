@@ -50,6 +50,7 @@ public class AdminAuthorServlet extends HttpServlet {
                 }
 
                 showForm(request, response, author, "update");
+                break;
             default:
                 response.sendError(HttpServletResponse.SC_BAD_REQUEST);
         }
@@ -59,7 +60,7 @@ public class AdminAuthorServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request,
                           HttpServletResponse response)
         throws ServletException, IOException {
-        request.setCharacterEncoding("UFT-8");
+        request.setCharacterEncoding("UTF-8");
 
         String action = request.getParameter("action");
 
