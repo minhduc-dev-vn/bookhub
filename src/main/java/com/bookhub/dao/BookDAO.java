@@ -13,8 +13,8 @@ public class BookDAO {
     public static void insert(Book book) {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         EntityTransaction trans = em.getTransaction();
-        trans.begin();
         try {
+            trans.begin();
             em.persist(book);
             trans.commit();
         } catch (Exception e) {
@@ -29,8 +29,8 @@ public class BookDAO {
     public static void update(Book book) {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         EntityTransaction trans = em.getTransaction();
-        trans.begin();
         try {
+            trans.begin();
             em.merge(book);
             trans.commit();
         } catch (Exception e) {
@@ -45,8 +45,8 @@ public class BookDAO {
     public static void delete(Book book) {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         EntityTransaction trans = em.getTransaction();
-        trans.begin();
         try {
+            trans.begin();
             em.remove(em.merge(book));
             trans.commit();
         } catch (Exception e) {
@@ -62,6 +62,7 @@ public class BookDAO {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         try {
             String qString = "select b from Book b " +
+                            "left  join fetch b.authors " +
                             "where b.bookId = :bookId";
             TypedQuery<Book> q = em.createQuery(qString, Book.class);
             q.setParameter("bookId", bookId);

@@ -13,8 +13,8 @@ public class AuthorDAO {
     public static void insert(Author author) {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         EntityTransaction trans = em.getTransaction();
-        trans.begin();
         try {
+            trans.begin();
             em.persist(author);
             trans.commit();
         }
@@ -31,8 +31,8 @@ public class AuthorDAO {
     public static void update(Author author) {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         EntityTransaction trans = em.getTransaction();
-        trans.begin();
         try {
+            trans.begin();
             em.merge(author);
             trans.commit();
         } catch (Exception e) {
@@ -49,6 +49,7 @@ public class AuthorDAO {
         EntityTransaction trans = em.getTransaction();
         trans.begin();
         try {
+            trans.begin();
             em.remove(em.merge(author));
             trans.commit();
         } catch (Exception e) {

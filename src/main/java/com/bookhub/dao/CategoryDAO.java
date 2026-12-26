@@ -14,8 +14,8 @@ public class CategoryDAO {
     public static void insert(Category category) {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         EntityTransaction trans = em.getTransaction();
-        trans.begin();
         try {
+            trans.begin();
             em.persist(category);
             trans.commit();
         } catch (Exception e) {
@@ -30,8 +30,8 @@ public class CategoryDAO {
     public static void update(Category category) {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         EntityTransaction trans = em.getTransaction();
-        trans.begin();
         try {
+            trans.begin();
             em.merge(category);
             trans.commit();
         } catch (Exception e) {
@@ -46,8 +46,8 @@ public class CategoryDAO {
     public static void delete(Category category) {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         EntityTransaction trans = em.getTransaction();
-        trans.begin();
         try {
+            trans.begin();
             em.remove(em.merge(category));
             trans.commit();
         } catch (Exception e) {
