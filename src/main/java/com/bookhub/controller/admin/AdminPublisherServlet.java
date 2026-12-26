@@ -135,7 +135,7 @@ public class AdminPublisherServlet extends HttpServlet {
 
         request.setAttribute("publishers", publishers);
 
-        request.getRequestDispatcher("/WEB-INF/views/admin/publisher/list.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/publishers.jsp").forward(request, response);
     }
 
     private void showForm(HttpServletRequest request,
@@ -146,7 +146,7 @@ public class AdminPublisherServlet extends HttpServlet {
             request.setAttribute("publisher", publisher);
             request.setAttribute("formAction", formAction);
 
-            request.getRequestDispatcher("/WEB-INF/views/admin/publisher/form.jsp").forward(request, response);
+            request.getRequestDispatcher("/WEB-INF/views/admin/publisher-form.jsp").forward(request, response);
     }
 
     private int readPublisherId(HttpServletRequest request) {

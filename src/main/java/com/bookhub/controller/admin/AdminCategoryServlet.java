@@ -133,7 +133,7 @@ public class AdminCategoryServlet extends HttpServlet {
 
         request.setAttribute("categories", categories);
 
-        request.getRequestDispatcher("/WEB-INF/views/admin/category/list.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/categories.jsp").forward(request, response);
     }
 
     public void showForm(HttpServletRequest request,
@@ -145,7 +145,7 @@ public class AdminCategoryServlet extends HttpServlet {
         request.setAttribute("category", category);
         request.setAttribute("formAction", formAction);
 
-        request.getRequestDispatcher("/WEB-INF/views/admin/category/form.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/category-form.jsp").forward(request, response);
     }
 
     public int readCategoryId(HttpServletRequest request) {

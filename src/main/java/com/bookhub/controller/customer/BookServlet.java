@@ -59,13 +59,7 @@ public class BookServlet extends HttpServlet {
                     showList(request, response, BookService.getBooksByAuthor(authorId));
                     break;
                 case "publisher":
-                    int publisherId;
-                    try {
-                        publisherId = readId(request, "publisherId");
-                    } catch (IllegalArgumentException e) {
-                        response.sendError(HttpServletResponse.SC_BAD_REQUEST);
-                        return;
-                    }
+                    int publisherId = readId(request, "publisherId");
 
                     Publisher publisher = PublisherService.getPublisherById(publisherId);
 
@@ -129,7 +123,7 @@ public class BookServlet extends HttpServlet {
         request.setAttribute("authors", AuthorService.getAllAuthor());
         request.setAttribute("publishers", PublisherService.getAllPublishers());
 
-        request.getRequestDispatcher("/WEB-INF/views/customer/book/list.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/customer/books.jsp").forward(request, response);
     }
 
     private void showDetail(HttpServletRequest request,
@@ -141,7 +135,7 @@ public class BookServlet extends HttpServlet {
         request.setAttribute("book", book);
         request.setAttribute("specifications", specifications);
 
-        request.getRequestDispatcher("/WEB-INF/views/customer/book/detail.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/customer/book-detail.jsp").forward(request, response);
     }
 
 

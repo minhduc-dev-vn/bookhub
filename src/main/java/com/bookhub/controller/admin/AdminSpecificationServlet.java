@@ -192,7 +192,7 @@ public class AdminSpecificationServlet extends HttpServlet {
         request.setAttribute("book", book);
         request.setAttribute("bookId", bookId);
 
-        request.getRequestDispatcher("/WEB-INF/views/admin/specification/list.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/specifications.jsp").forward(request, response);
     }
 
     private void showForm(HttpServletRequest request,
@@ -207,7 +207,7 @@ public class AdminSpecificationServlet extends HttpServlet {
         request.setAttribute("specification", specification);
         request.setAttribute("formAction", formAction);
 
-        request.getRequestDispatcher("/WEB-INF/views/admin/specification/form.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/admin/specification-form.jsp").forward(request, response);
     }
 
 

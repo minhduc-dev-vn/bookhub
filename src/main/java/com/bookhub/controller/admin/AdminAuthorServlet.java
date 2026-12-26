@@ -134,7 +134,7 @@ public class AdminAuthorServlet extends HttpServlet {
 
         request.setAttribute("authors", authors);
 
-        request.getRequestDispatcher("/WEB-INF/views/admin/author/list.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/authors.jsp").forward(request, response);
     }
 
     private void showForm(HttpServletRequest request,
@@ -146,7 +146,7 @@ public class AdminAuthorServlet extends HttpServlet {
         request.setAttribute("author", author);
         request.setAttribute("formAction", formAction);
 
-        request.getRequestDispatcher("/WEB-INF/views/admin/author/form.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/author-form.jsp").forward(request, response);
     }
 
     private int readAuthorId(HttpServletRequest request) {

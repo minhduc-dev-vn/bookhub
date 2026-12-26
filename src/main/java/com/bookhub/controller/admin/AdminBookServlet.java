@@ -154,7 +154,7 @@ public class AdminBookServlet extends HttpServlet {
 
         request.setAttribute("books", books);
 
-        request.getRequestDispatcher("/WEB-INF/views/admin/book/list.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/books.jsp").forward(request, response);
     }
 
     private void showForm(HttpServletRequest request,
@@ -173,7 +173,7 @@ public class AdminBookServlet extends HttpServlet {
         request.setAttribute("publishers", publishers);
         request.setAttribute("authors", authors);
 
-        request.getRequestDispatcher("/WEB-INF/views/admin/book/form.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/book-form.jsp").forward(request, response);
     }
 
     private int readBookId(HttpServletRequest request) {

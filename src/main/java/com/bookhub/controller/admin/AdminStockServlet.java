@@ -120,7 +120,7 @@ public class AdminStockServlet extends HttpServlet {
 
         request.setAttribute("books", books);
 
-        request.getRequestDispatcher("/WEB-INF/views/admin/stock/list.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/stock.jsp").forward(request, response);
     }
 
     private void showForm(HttpServletRequest request,
@@ -128,7 +128,7 @@ public class AdminStockServlet extends HttpServlet {
                           Book book)
         throws ServletException, IOException {
         request.setAttribute("book", book);
-        request.getRequestDispatcher("/WEB-INF/views/admin/stock/form.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/admin/stock-form.jsp").forward(request, response);
     }
 
     private int readBookId(HttpServletRequest request) {
