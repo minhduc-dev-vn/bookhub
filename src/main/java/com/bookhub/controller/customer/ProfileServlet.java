@@ -2,6 +2,7 @@ package com.bookhub.controller.customer;
 
 import com.bookhub.filter.AuthenticationFilter;
 import com.bookhub.model.User;
+import com.bookhub.model.enums.UserRole;
 import com.bookhub.service.CouponService;
 import com.bookhub.service.UserService;
 import jakarta.servlet.ServletException;
@@ -43,7 +44,13 @@ public class ProfileServlet extends HttpServlet {
         }
 
         request.setAttribute("profileUser", freshUser);
-        request.setAttribute("availableCoupons", new CouponService().getAvailableCoupons());
+
+        if (freshUser.getRole() == UserRole.CUSTOMER) {
+            request.setAttribute(
+                    "availableCoupons",
+                    new CouponService().getAvailableCoupons()
+            );
+        }
         getServletContext()
                 .getRequestDispatcher("/WEB-INF/views/customer/profile.jsp")
                 .forward(request, response);
@@ -98,9 +105,23 @@ public class ProfileServlet extends HttpServlet {
             request.setAttribute("errorMessage", e.getMessage());
         }
 
-        User latestUser = userService.getUserById(sessionUser.getUserId());
-        request.setAttribute("profileUser", latestUser != null ? latestUser : sessionUser);
-        request.setAttribute("availableCoupons", couponService.getAvailableCoupons());
+        User latestUser = userService.getUserById(
+                sessionUser.getUserId()
+        );
+
+        User profileUser = latestUser != null
+                ? latestUser
+                : sessionUser;
+
+        request.setAttribute("profileUser", profileUser);
+
+        if (profileUser.getRole() == UserRole.CUSTOMER) {
+            request.setAttribute(
+                    "availableCoupons",
+                    couponService.getAvailableCoupons()
+            );
+        }
+
         getServletContext()
                 .getRequestDispatcher("/WEB-INF/views/customer/profile.jsp")
                 .forward(request, response);

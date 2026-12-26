@@ -113,18 +113,46 @@ public class LoginServlet extends HttpServlet {
         }
     }
 
-    private boolean isSafeInternalRedirect(HttpServletRequest request, String target, User user) {
-        if (target == null || target.isEmpty() || target.contains("://") || target.startsWith("//")) {
-            return false;
-        }
+    private boolean isSafeInternalRedirect(HttpServletRequest request,
+                                           String target,
+                                           User user) {
+
         String ctx = request.getContextPath();
-        if (!ctx.isEmpty() && !target.startsWith(ctx + "/")) {
+
+        if (target == null || !target.startsWith(ctx + "/")
+                || target.contains("\r") || target.contains("\n")) {
             return false;
         }
-        if (target.startsWith(ctx + "/admin") && user.getRole() != UserRole.ADMIN) {
+
+        String path = target.substring(ctx.length()).split("\\?", 2)[0];
+
+        if (!path.matches("/[a-zA-Z0-9_/-]+") || path.contains("//")) {
             return false;
         }
-        return true;
+
+        String section = path.split("/", 3)[1];
+
+        UserRole role = user.getRole();
+
+        switch (section) {
+            case "profile":
+                return role == UserRole.ADMIN
+                        || role == UserRole.CUSTOMER;
+
+            case "admin":
+                return role == UserRole.ADMIN;
+
+            case "cart":
+            case "checkout":
+            case "orders":
+            case "coupon":
+            case "payment":
+            case "review":
+                return role == UserRole.CUSTOMER;
+
+            default:
+                return false;
+        }
     }
 
     private String readCookieValue(Cookie[] cookies, String name) {

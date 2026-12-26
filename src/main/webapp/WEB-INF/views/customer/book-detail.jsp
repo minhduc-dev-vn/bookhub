@@ -5,6 +5,7 @@
 
 <c:set var="ctx" value="${pageContext.request.contextPath}"/>
 <c:set var="url" value="${ctx}/books"/>
+<c:set var="cartEnabled" value="${false}"/>
 
 <fmt:setLocale value="vi_VN" scope="page"/>
 
@@ -93,6 +94,33 @@
             margin-top: 28px;
             border-top: 1px solid var(--bh-border);
             padding-top: 20px;
+        }
+
+        .book-actions,
+        .book-actions form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .book-actions {
+            margin-top: 20px;
+        }
+
+        .book-actions input {
+            width: 78px;
+            height: 40px;
+            padding: 0 8px;
+            border: 1px solid var(--bh-border);
+            border-radius: 7px;
+            font: inherit;
+        }
+
+        .book-actions button:disabled {
+            background: var(--bh-bg-table-head);
+            color: var(--bh-text-muted);
+            cursor: not-allowed;
         }
 
         .info h2 {
@@ -289,9 +317,92 @@
 
             </p>
 
-            <a class="bh-btn-action" href="${catUrl}">
-                Xem sách cùng thể loại
-            </a>
+            <div class="book-actions">
+
+                <c:choose>
+
+                    <c:when test="${sessionScope.currentUser.role == 'ADMIN'}">
+
+                        <a class="bh-btn-action"
+                           href="${ctx}/admin/books?action=edit&amp;bookId=${book.bookId}">
+                            Chỉnh sửa sách
+                        </a>
+
+                        <a class="bh-btn-action-outline"
+                           href="${ctx}/admin/stock?action=edit&amp;bookId=${book.bookId}">
+                            Cập nhật tồn kho
+                        </a>
+
+                    </c:when>
+
+                    <c:when test="${book.stockQuantity gt 0
+                                    and empty sessionScope.currentUser}">
+
+                        <a class="bh-btn-action" href="${ctx}/login">
+                            Đăng nhập
+                        </a>
+
+                    </c:when>
+
+                    <c:when test="${book.stockQuantity gt 0
+                                    and sessionScope.currentUser.role == 'CUSTOMER'}">
+
+                        <c:choose>
+
+                            <c:when test="${cartEnabled}">
+
+                                <form action="${ctx}/cart" method="post">
+
+                                    <input type="hidden"
+                                           name="action"
+                                           value="add">
+
+                                    <input type="hidden"
+                                           name="bookId"
+                                           value="${book.bookId}">
+
+                                    <label for="quantity">
+                                        Số lượng
+                                    </label>
+
+                                    <input type="number"
+                                           id="quantity"
+                                           name="quantity"
+                                           min="1"
+                                           max="${book.stockQuantity}"
+                                           value="1"
+                                           required>
+
+                                    <button class="bh-btn-action"
+                                            type="submit">
+                                        Thêm vào giỏ hàng
+                                    </button>
+
+                                </form>
+
+                            </c:when>
+
+                            <c:otherwise>
+
+                                <button class="bh-btn-action"
+                                        type="button"
+                                        disabled>
+                                    Giỏ hàng chưa khả dụng
+                                </button>
+
+                            </c:otherwise>
+
+                        </c:choose>
+
+                    </c:when>
+
+                </c:choose>
+
+                <a class="bh-btn-action-outline" href="${catUrl}">
+                    Xem sách cùng thể loại
+                </a>
+
+            </div>
 
         </div>
 
