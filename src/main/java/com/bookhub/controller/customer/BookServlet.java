@@ -104,6 +104,7 @@ public class BookServlet extends HttpServlet {
                     response.sendError(HttpServletResponse.SC_BAD_REQUEST);
             }
         } catch (IllegalArgumentException e) {
+            e.printStackTrace();
             response.sendError(HttpServletResponse.SC_BAD_REQUEST);
         } catch (PersistenceException e) {
             log("Unable to retrieve books", e);

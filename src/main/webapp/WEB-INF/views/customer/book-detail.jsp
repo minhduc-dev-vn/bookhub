@@ -335,64 +335,36 @@
 
                     </c:when>
 
-                    <c:when test="${book.stockQuantity gt 0
-                                    and empty sessionScope.currentUser}">
+                    <c:when test="${book.stockQuantity gt 0>
 
-                        <a class="bh-btn-action" href="${ctx}/login">
-                            Đăng nhập
-                        </a>
-
-                    </c:when>
-
-                    <c:when test="${book.stockQuantity gt 0
-                                    and sessionScope.currentUser.role == 'CUSTOMER'}">
-
-                        <c:choose>
-
-                            <c:when test="${cartEnabled}">
-
-                                <form action="${ctx}/cart" method="post">
-
-                                    <input type="hidden"
-                                           name="action"
-                                           value="add">
-
-                                    <input type="hidden"
-                                           name="bookId"
-                                           value="${book.bookId}">
-
-                                    <label for="quantity">
-                                        Số lượng
-                                    </label>
-
-                                    <input type="number"
-                                           id="quantity"
-                                           name="quantity"
-                                           min="1"
-                                           max="${book.stockQuantity}"
-                                           value="1"
-                                           required>
-
-                                    <button class="bh-btn-action"
-                                            type="submit">
-                                        Thêm vào giỏ hàng
-                                    </button>
-
-                                </form>
-
-                            </c:when>
-
-                            <c:otherwise>
-
-                                <button class="bh-btn-action"
-                                        type="button"
-                                        disabled>
-                                    Giỏ hàng chưa khả dụng
-                                </button>
-
-                            </c:otherwise>
-
-                        </c:choose>
+	                    <form action="${ctx}/cart" method="post">
+	
+	                        <input type="hidden"
+	                               name="action"
+	                               value="add">
+	
+	                        <input type="hidden"
+	                               name="bookId"
+	                               value="${book.bookId}">
+	
+	                        <label for="quantity">
+	                            Số lượng
+	                        </label>
+	
+	                        <input type="number"
+	                               id="quantity"
+	                               name="quantity"
+	                               min="1"
+	                               max="${book.stockQuantity}"
+	                               value="1"
+	                               required>
+	
+	                        <button class="bh-btn-action"
+	                                type="submit">
+	                            Thêm vào giỏ hàng
+	                        </button>
+	
+	                    </form>
 
                     </c:when>
 
