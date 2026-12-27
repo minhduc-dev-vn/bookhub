@@ -378,9 +378,300 @@
     color: var(--bh-text-muted);
 }
 
+/* ---------- Book Detail Reviews Section (QD29, QD30) ---------- */
+.bh-review-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--bh-text-subtle);
+}
+
+.bh-review-inline-link:hover {
+    color: var(--bh-red);
+}
+
+.bh-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.bh-star-filled {
+    color: #f59e0b;
+}
+
+.bh-star-empty {
+    color: #d6d3d1;
+}
+
+.bh-review-overview {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 24px;
+}
+
+.bh-review-score-card {
+    background-color: var(--bh-pink-card);
+    border: 1px solid var(--bh-pink-border);
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+}
+
+.bh-review-score-big {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--bh-red);
+    line-height: 1.1;
+}
+
+.bh-review-score-big span {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--bh-text-muted);
+}
+
+.bh-review-score-stars {
+    margin: 8px 0 6px;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.bh-review-score-count {
+    font-size: 13px;
+    color: var(--bh-text-subtle);
+}
+
+.bh-review-form-card {
+    background-color: var(--bh-bg-white);
+    border: 1px solid var(--bh-border);
+    border-radius: 10px;
+    padding: 20px 22px;
+}
+
+.bh-review-form-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--bh-text-main);
+    margin-bottom: 4px;
+}
+
+.bh-review-form-sub {
+    font-size: 13px;
+    color: var(--bh-text-subtle);
+    margin-bottom: 14px;
+}
+
+.bh-star-picker-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.bh-star-picker {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.bh-star-picker input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.bh-star-picker label {
+    font-size: 28px;
+    line-height: 1;
+    color: #d6d3d1;
+    cursor: pointer;
+    transition: color 0.12s ease, transform 0.12s ease;
+    user-select: none;
+}
+
+.bh-star-picker label:hover,
+.bh-star-picker label:hover ~ label,
+.bh-star-picker input[type="radio"]:checked ~ label {
+    color: #f59e0b;
+}
+
+.bh-star-picker label:hover {
+    transform: scale(1.08);
+}
+
+.bh-review-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.bh-review-prompt-box {
+    background-color: var(--bh-bg-table-head);
+    border: 1px dashed var(--bh-border-store);
+    border-radius: 10px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.bh-review-prompt-text {
+    font-size: 14px;
+    color: var(--bh-text-body);
+}
+
+.bh-review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bh-review-item {
+    border: 1px solid var(--bh-border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    background-color: var(--bh-bg-white);
+}
+
+.bh-review-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.bh-review-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bh-review-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 19px;
+    background-color: var(--bh-pink-soft);
+    color: var(--bh-red);
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bh-review-author-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--bh-text-main);
+}
+
+.bh-review-self-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background-color: var(--bh-pink-soft);
+    color: var(--bh-red);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.bh-review-rating-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--bh-text-subtle);
+}
+
+.bh-review-content {
+    font-size: 14px;
+    color: var(--bh-text-body);
+    line-height: 1.7;
+    white-space: pre-line;
+    margin: 0 !important;
+}
+
+.bh-review-like-form {
+    display: inline-block;
+}
+
+.bh-review-like-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 17px;
+    border: 1px solid var(--bh-border);
+    background-color: var(--bh-bg-white);
+    color: var(--bh-text-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.bh-review-like-btn:hover {
+    border-color: var(--bh-pink-border);
+    background-color: var(--bh-pink-soft);
+    color: var(--bh-red);
+}
+
+.bh-review-like-btn.is-liked {
+    border-color: var(--bh-red);
+    background-color: var(--bh-pink-soft);
+    color: var(--bh-red);
+}
+
+.bh-review-like-static {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 17px;
+    background-color: var(--bh-bg-table-head);
+    color: var(--bh-text-subtle);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.bh-review-empty {
+    border: 1px dashed var(--bh-border);
+    border-radius: 10px;
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--bh-text-subtle);
+    font-size: 14px;
+    background-color: var(--bh-bg-table-head);
+}
+
 @media (max-width: 992px) {
     .bh-profile-layout,
-    .bh-form-row-2 {
+    .bh-form-row-2,
+    .bh-review-overview {
         grid-template-columns: 1fr;
     }
 }

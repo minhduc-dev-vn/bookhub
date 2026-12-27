@@ -1,9 +1,11 @@
 package com.bookhub.controller.customer;
 
+import com.bookhub.filter.AuthenticationFilter;
 import com.bookhub.model.Book;
 import com.bookhub.model.Category;
 import com.bookhub.model.Publisher;
 import com.bookhub.model.Specification;
+import com.bookhub.model.User;
 import com.bookhub.service.*;
 import jakarta.persistence.PersistenceException;
 import jakarta.servlet.ServletException;
@@ -11,6 +13,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -132,8 +135,43 @@ public class BookServlet extends HttpServlet {
         throws ServletException, IOException {
 
         List<Specification> specifications = SpecificationService.getSpecificationsByBook(book.getBookId());
+
+        HttpSession session = request.getSession(false);
+        User currentUser = (session != null)
+                ? (User) session.getAttribute(AuthenticationFilter.SESSION_USER_KEY)
+                : null;
+
+        ReviewService.BookReviewSummary reviewSummary =
+                new ReviewService().loadBookReviewSummary(book.getBookId(), currentUser);
+
+        if (session != null) {
+            synchronized (session.getId().intern()) {
+                Object flashSuccess = session.getAttribute(ReviewServlet.FLASH_SUCCESS_KEY);
+                if (flashSuccess != null) {
+                    request.setAttribute("reviewSuccessMessage", flashSuccess);
+                    session.removeAttribute(ReviewServlet.FLASH_SUCCESS_KEY);
+                }
+
+                Object flashError = session.getAttribute(ReviewServlet.FLASH_ERROR_KEY);
+                if (flashError != null) {
+                    request.setAttribute("reviewErrorMessage", flashError);
+                    session.removeAttribute(ReviewServlet.FLASH_ERROR_KEY);
+                }
+
+                Object draftBookObj = session.getAttribute(ReviewServlet.FLASH_DRAFT_BOOK_KEY);
+                if (draftBookObj instanceof Integer && ((Integer) draftBookObj) == book.getBookId()) {
+                    request.setAttribute("reviewDraftScore", session.getAttribute(ReviewServlet.FLASH_DRAFT_SCORE_KEY));
+                    request.setAttribute("reviewDraftContent", session.getAttribute(ReviewServlet.FLASH_DRAFT_CONTENT_KEY));
+                }
+                session.removeAttribute(ReviewServlet.FLASH_DRAFT_BOOK_KEY);
+                session.removeAttribute(ReviewServlet.FLASH_DRAFT_SCORE_KEY);
+                session.removeAttribute(ReviewServlet.FLASH_DRAFT_CONTENT_KEY);
+            }
+        }
+
         request.setAttribute("book", book);
         request.setAttribute("specifications", specifications);
+        request.setAttribute("reviewSummary", reviewSummary);
 
         request.getRequestDispatcher("/WEB-INF/views/customer/book-detail.jsp").forward(request, response);
     }
