@@ -1,7 +1,10 @@
 package com.bookhub.dao;
 
+import java.util.List;
+
 import com.bookhub.model.Book;
 import com.bookhub.model.Cart;
+import com.bookhub.model.CartItem;
 import com.bookhub.model.User;
 import com.bookhub.util.DBUtil;
 
@@ -15,16 +18,29 @@ public class CartDAO {
 		
 	}
 	
-	public static Cart selectByUser(User user) {
+	public static Cart getOrCreateCart(User user) {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
+        EntityTransaction trans = em.getTransaction();
         try {
             String query = "select c from Cart c " +
-                            "left join fetch c.cartItems ci" +
-                            "left join fetch c.book" +
-                            "where b.bookId = :bookId";
-            TypedQuery<Cart> q = em.createQuery(query, Cart.class);
-            q.setParameter("userId", user.getUserId());
-            return q.getSingleResult();
+            				"left join fetch c.user u " +
+                            "left join fetch c.cartItems ci " +
+                            "left join fetch ci.book " +
+                            "where u = :user";
+            List<Cart> carts = em.createQuery(query, Cart.class)
+	            		.setParameter("user", user)
+	            		.getResultList();
+            
+            if (!carts.isEmpty()) {
+            	return carts.get(0);
+            }
+            
+            trans.begin();
+            Cart newCart = new Cart(user);
+            em.persist(newCart);
+            trans.commit();
+            return newCart;
+            
         } catch (NoResultException e) {
             return null;
         } finally {

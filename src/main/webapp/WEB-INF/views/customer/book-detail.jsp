@@ -358,7 +358,7 @@
 
                     <c:when test="${book.stockQuantity gt 0}">
 
-	                    <form action="${ctx}/cart" method="post">
+	                    <form action="CartServlet" method="post">
 	
 	                        <input type="hidden"
 	                               name="action"
@@ -376,7 +376,7 @@
 	                               id="quantity"
 	                               name="quantity"
 	                               min="1"
-	                               max="${book.stockQuantity}"
+	                              S max="${book.stockQuantity}"
 	                               value="1"
 	                               required>
 	

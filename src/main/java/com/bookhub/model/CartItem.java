@@ -6,18 +6,14 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(
-        name = "cart_item",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"cart_id", "book_id"})
+    name = "cart_item",
+    uniqueConstraints = @UniqueConstraint(columnNames = {"cart_id", "book_id"})
 )
 public class CartItem implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "cart_item_id")
     private int cartItemId;
-
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "cart_id", nullable = false)
-    private Cart cart;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "book_id", nullable = false)
@@ -29,8 +25,7 @@ public class CartItem implements Serializable {
     public CartItem() {
     }
 
-    public CartItem(Cart cart, Book book, int quantity) {
-        setCart(cart);
+    public CartItem(Book book, int quantity) {
         setBook(book);
         setQuantity(quantity);
     }
@@ -41,14 +36,6 @@ public class CartItem implements Serializable {
 
     public void setCartItemId(int cartItemId) {
         this.cartItemId = cartItemId;
-    }
-
-    public Cart getCart() {
-        return cart;
-    }
-
-    public void setCart(Cart cart) {
-        this.cart = cart;
     }
 
     public Book getBook() {

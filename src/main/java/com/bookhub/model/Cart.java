@@ -32,7 +32,8 @@ public class Cart implements Serializable {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "cart_id")
     private List<CartItem> cartItems = new ArrayList<>();
 
     public Cart() {
@@ -91,7 +92,6 @@ public class Cart implements Serializable {
         this.cartItems.clear();
         if (cartItems != null) {
             for (CartItem item : cartItems) {
-                item.setCart(this);
                 this.cartItems.add(item);
             }
         }
@@ -100,4 +100,9 @@ public class Cart implements Serializable {
     public void addCartItem(CartItem cartItem) {
     	this.cartItems.add(cartItem);
     }
+    
+    public boolean isExistedBook(Book book) {
+    	return this.cartItems.contains(book);
+    }
+    
 }

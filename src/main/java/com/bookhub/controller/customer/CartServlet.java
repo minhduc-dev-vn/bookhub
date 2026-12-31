@@ -1,8 +1,10 @@
 package com.bookhub.controller.customer;
 
+import com.bookhub.dao.CartDAO;
 import com.bookhub.filter.AuthenticationFilter;
 import com.bookhub.model.Cart;
 import com.bookhub.model.User;
+import com.bookhub.model.enums.UserRole;
 import com.bookhub.service.CartService;
 
 import jakarta.persistence.PersistenceException;
@@ -35,7 +37,12 @@ public class CartServlet extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
-		doPost(request, response);
+		HttpSession session = request.getSession();
+		User currentUser = (User) session.getAttribute(AuthenticationFilter.SESSION_USER_KEY);
+		checkCurrentUser(request, response, currentUser);
+		Cart cart = CartService.getOrCreateCart(currentUser);
+		request.setAttribute("cart", cart);
+		redirectTo(request, response, "/WEB-INF/views/customer/cart.jsp");
 	}
 
 	/**
@@ -45,16 +52,26 @@ public class CartServlet extends HttpServlet {
 		// TODO Auto-generated method stub
 		HttpSession session = request.getSession();
 		String action = request.getParameter("action");
-		int quantity = Integer.parseInt(request.getParameter("quantity"));
 		User currentUser = (User) session.getAttribute(AuthenticationFilter.SESSION_USER_KEY);
-		
+		checkCurrentUser(request, response, currentUser);
 		try {
 			if (action.equals("add")) {
-//				int bookId = Integer.parseInt(request.getParameter("bookId"));
-//				CartService.addCartItem(currentUser, bookId, quantity);
-//				Cart cart = CartService.getCartByUser(currentUser);
-//				request.setAttribute("cart", cart);
-//				redirectTo(request, response, "/WEB-INF/views/customer/cart.jsp");
+				int quantity = Integer.parseInt(request.getParameter("quantity"));
+				int bookId = Integer.parseInt(request.getParameter("bookId"));
+				Cart cart = CartService.getOrCreateCart(currentUser);
+				CartService.addOrIncreaseCartItem(cart, bookId, quantity);
+				doGet(request, response);
+			}
+			if (action.equals("update")) {
+				int quantity = Integer.parseInt(request.getParameter("quantity"));
+				int cartItemId = Integer.parseInt(request.getParameter("cartItemId"));
+				CartService.updateCartItem(cartItemId, quantity);
+				doGet(request, response);
+			}
+			if (action.equals("remove")) {
+				int cartItemId = Integer.parseInt(request.getParameter("cartItemId"));
+				CartService.updateCartItem(cartItemId, 0);
+				doGet(request, response);
 			}
 		}
 		catch (IllegalArgumentException e) {
@@ -66,6 +83,13 @@ public class CartServlet extends HttpServlet {
 	private void redirectTo(HttpServletRequest request,HttpServletResponse response, String url) 
 			throws ServletException, IOException {
 		request.getRequestDispatcher(url).forward(request, response);
+	}
+	
+	private void checkCurrentUser(HttpServletRequest request,HttpServletResponse response, User currentUser) 
+			throws ServletException, IOException {
+		if (currentUser == null || currentUser.getRole() == UserRole.ADMIN) {
+			redirectTo(request, response, "/WEB-INF/views/auth/login.jsp");
+		}
 	}
 
 }

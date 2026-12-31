@@ -3,13 +3,17 @@
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Giỏ hàng của bạn</title>
-    <link rel="stylesheet" href="/bookhub/src/main/webapp/assets/css/cart.css">
+    <link rel="stylesheet" href="${ctx}/assets/css/common.css">
+    <link rel="stylesheet" href="${ctx}/assets/css/customer.css">
+    <link rel="stylesheet" href="${ctx}/assets/css/cart.css">
 </head>
 <body>
 
@@ -18,18 +22,18 @@
     <main class="cart-container">
         <div class="cart-header">
             <h1>Giỏ hàng của bạn</h1>
-            <c:if test="${not empty requestScope.cart}">
-                <span class="cart-count">(${requestScope.cart.size()} sản phẩm)</span>
+            <c:if test="${not empty requestScope.cart and not empty requestScope.cart.cartItems}">
+                <span class="cart-count">(${fn:length(requestScope.cart.cartItems)} sản phẩm)</span>
             </c:if>
         </div>
 
         <c:choose>
-            <c:when test="${empty requestScope.cart}">
+            <c:when test="${empty requestScope.cart or empty requestScope.cart.cartItems}">
                 <div class="cart-empty">
                     <div class="empty-icon">🛒</div>
                     <h2>Giỏ hàng đang trống</h2>
-                    <p>Hãy khám phá thêm các sản phẩm và thêm vào giỏ hàng nhé.</p>
-                    <a href="${pageContext.request.contextPath}/home" class="btn-primary">Tiếp tục mua sắm</a>
+                    <p>Hãy khám phá thêm các cuốn sách và thêm vào giỏ hàng nhé.</p>
+                    <a href="${ctx}/books" class="btn-primary">Tiếp tục mua sắm</a>
                 </div>
             </c:when>
 
@@ -45,45 +49,52 @@
                         </div>
 
                         <c:set var="subtotal" value="0" />
-                        <c:forEach var="item" items="${requestScope.cart}">
-                            <c:set var="lineTotal" value="${item.product.price * item.quantity}" />
+                        <c:forEach var="item" items="${requestScope.cart.cartItems}">
+                            <c:set var="lineTotal" value="${item.book.price * item.quantity}" />
                             <c:set var="subtotal" value="${subtotal + lineTotal}" />
 
                             <div class="cart-item">
                                 <div class="item-product">
-                                    <img src="${item.product.imageUrl}" alt="${item.product.name}" class="item-img">
+                                    <c:set var="imgSrc" value="${fn:trim(book.coverImage)}"/>
+                                    <img src="${empty item.book.coverImage ? ctx.concat('/assets/images/default-book.png') : imgSrc}"
+                                         alt="${item.book.title}" class="item-img">
                                     <div class="item-info">
-                                        <a href="${pageContext.request.contextPath}/product?id=${item.product.id}" class="item-name">
-                                            ${item.product.name}
+                                        <a href="${ctx}/book?id=${item.book.bookId}" class="item-name">
+                                            ${item.book.title}
                                         </a>
-                                        <c:if test="${not empty item.variant}">
-                                            <span class="item-variant">Phân loại: ${item.variant}</span>
+                                        <c:if test="${not empty item.book.isbn}">
+                                            <span class="item-variant">ISBN: ${item.book.isbn}</span>
+                                        </c:if>
+                                        <c:if test="${item.book.stockQuantity == 0}">
+                                            <span class="item-variant">Hết hàng</span>
                                         </c:if>
                                     </div>
                                 </div>
 
                                 <div class="item-price">
-                                    <fmt:formatNumber value="${item.product.price}" type="number" groupingUsed="true" />đ
+                                    <fmt:formatNumber value="${item.book.price}" type="number" groupingUsed="true" maxFractionDigits="0" />đ
                                 </div>
 
                                 <div class="item-quantity">
-                                    <form action="${pageContext.request.contextPath}/cart" method="post" class="qty-form">
+                                    <form action="CartServlet" method="post" class="qty-form">
                                         <input type="hidden" name="action" value="update">
-                                        <input type="hidden" name="productId" value="${item.product.id}">
+                                        <input type="hidden" name="cartItemId" value="${item.cartItemId}">
                                         <button type="submit" name="quantity" value="${item.quantity - 1}" class="qty-btn">−</button>
-                                        <input type="number" class="qty-input" value="${item.quantity}" min="1" readonly>
-                                        <button type="submit" name="quantity" value="${item.quantity + 1}" class="qty-btn">+</button>
+                                        <input type="number" class="qty-input" value="${item.quantity}"
+                                               min="1" max="${item.book.stockQuantity}" readonly>
+                                        <button type="submit" name="quantity" value="${item.quantity + 1}" class="qty-btn"
+                                                ${item.quantity >= item.book.stockQuantity ? 'disabled' : ''}>+</button>
                                     </form>
                                 </div>
 
                                 <div class="item-total">
-                                    <fmt:formatNumber value="${lineTotal}" type="number" groupingUsed="true" />đ
+                                    <fmt:formatNumber value="${lineTotal}" type="number" groupingUsed="true" maxFractionDigits="0" />đ
                                 </div>
 
                                 <div class="item-remove">
-                                    <form action="${pageContext.request.contextPath}/cart" method="post">
+                                    <form action="CartServlet" method="post">
                                         <input type="hidden" name="action" value="remove">
-                                        <input type="hidden" name="productId" value="${item.product.id}">
+                                        <input type="hidden" name="cartItemId" value="${item.cartItemId}">
                                         <button type="submit" class="btn-remove" title="Xóa sản phẩm">&times;</button>
                                     </form>
                                 </div>
@@ -91,18 +102,14 @@
                         </c:forEach>
 
                         <div class="cart-actions-bottom">
-                            <a href="${pageContext.request.contextPath}/home" class="link-continue">← Tiếp tục mua sắm</a>
-                            <form action="${pageContext.request.contextPath}/cart" method="post">
-                                <input type="hidden" name="action" value="clear">
-                                <button type="submit" class="btn-clear">Xóa toàn bộ giỏ hàng</button>
-                            </form>
+                            <a href="${ctx}/books" class="link-continue">← Tiếp tục mua sắm</a>
                         </div>
                     </section>
 
                     <aside class="cart-summary">
                         <h2>Tóm tắt đơn hàng</h2>
 
-                        <form action="${pageContext.request.contextPath}/cart" method="post" class="voucher-form">
+                        <form action="${ctx}/cart" method="post" class="voucher-form">
                             <input type="hidden" name="action" value="voucher">
                             <input type="text" name="code" placeholder="Nhập mã giảm giá..." class="voucher-input">
                             <button type="submit" class="btn-voucher">Áp dụng</button>
@@ -110,7 +117,7 @@
 
                         <div class="summary-row">
                             <span>Tạm tính</span>
-                            <span><fmt:formatNumber value="${subtotal}" type="number" groupingUsed="true" />đ</span>
+                            <span><fmt:formatNumber value="${subtotal}" type="number" groupingUsed="true" maxFractionDigits="0" />đ</span>
                         </div>
 
                         <div class="summary-row">
@@ -121,21 +128,26 @@
                         <c:if test="${not empty sessionScope.discount and sessionScope.discount > 0}">
                             <div class="summary-row discount">
                                 <span>Giảm giá</span>
-                                <span>-<fmt:formatNumber value="${sessionScope.discount}" type="number" groupingUsed="true" />đ</span>
+                                <span>-<fmt:formatNumber value="${sessionScope.discount}" type="number" groupingUsed="true" maxFractionDigits="0" />đ</span>
                             </div>
                         </c:if>
 
                         <hr class="summary-divider">
 
-                        <c:set var="grandTotal" value="${subtotal - (empty sessionScope.discount ? 0 : sessionScope.discount)}" />
+                        <c:set var="discountAmount" value="${empty sessionScope.discount ? 0 : sessionScope.discount}" />
+                        <c:set var="grandTotal" value="${subtotal - discountAmount}" />
+                        <c:if test="${grandTotal < 0}">
+                            <c:set var="grandTotal" value="0" />
+                        </c:if>
+
                         <div class="summary-row total">
                             <span>Tổng cộng</span>
                             <span class="total-amount">
-                                <fmt:formatNumber value="${grandTotal}" type="number" groupingUsed="true" />đ
+                                <fmt:formatNumber value="${grandTotal}" type="number" groupingUsed="true" maxFractionDigits="0" />đ
                             </span>
                         </div>
 
-                        <a href="${pageContext.request.contextPath}/checkout" class="btn-checkout">
+                        <a href="${ctx}/checkout" class="btn-checkout">
                             Tiến hành thanh toán
                         </a>
                     </aside>
