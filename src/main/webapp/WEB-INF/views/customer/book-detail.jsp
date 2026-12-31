@@ -356,7 +356,7 @@
 
                     </c:when>
 
-                    <c:when test="${book.stockQuantity gt 0>
+                    <c:when test="${book.stockQuantity gt 0}">
 
 	                    <form action="${ctx}/cart" method="post">
 	

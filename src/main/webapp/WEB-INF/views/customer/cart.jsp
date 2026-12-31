@@ -18,13 +18,13 @@
     <main class="cart-container">
         <div class="cart-header">
             <h1>Giỏ hàng của bạn</h1>
-            <c:if test="${not empty sessionScope.cart}">
-                <span class="cart-count">(${sessionScope.cart.size()} sản phẩm)</span>
+            <c:if test="${not empty requestScope.cart}">
+                <span class="cart-count">(${requestScope.cart.size()} sản phẩm)</span>
             </c:if>
         </div>
 
         <c:choose>
-            <c:when test="${empty sessionScope.cart}">
+            <c:when test="${empty requestScope.cart}">
                 <div class="cart-empty">
                     <div class="empty-icon">🛒</div>
                     <h2>Giỏ hàng đang trống</h2>
@@ -45,7 +45,7 @@
                         </div>
 
                         <c:set var="subtotal" value="0" />
-                        <c:forEach var="item" items="${sessionScope.cart}">
+                        <c:forEach var="item" items="${requestScope.cart}">
                             <c:set var="lineTotal" value="${item.product.price * item.quantity}" />
                             <c:set var="subtotal" value="${subtotal + lineTotal}" />
 
