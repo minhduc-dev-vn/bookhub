@@ -34,7 +34,7 @@ public class CartService {
 		if (book == null) {
 			throw new IllegalArgumentException("Book cannot be null");
 		}
-		CartItemDAO.addOrIncreaseCartItem(cart, book, quantity);
+		CartDAO.addOrIncreaseCartItem(cart, book, quantity);
 	}
 	
 	public static Cart getOrCreateCart(User user) {

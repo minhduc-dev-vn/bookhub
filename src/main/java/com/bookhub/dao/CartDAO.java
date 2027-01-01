@@ -18,6 +18,34 @@ public class CartDAO {
 		
 	}
 	
+	 public static void addOrIncreaseCartItem(Cart cart, Book book, int quantity) {
+	        EntityManager em = DBUtil.getEmFactory().createEntityManager();
+	        EntityTransaction trans = em.getTransaction();
+	        try {
+	            trans.begin();
+	            Cart managedCart = em.find(Cart.class, cart.getCartId());
+	            Book managedBook = em.find(Book.class, book.getBookId());
+
+	            if (managedCart == null) {
+	                throw new IllegalArgumentException("Cart does not exist");
+	            }
+	            if (managedBook == null) {
+	                throw new IllegalArgumentException("Book does not exist");
+	            }
+	            CartItem cartItem = new CartItem(managedBook, quantity);
+	            managedCart.addCartItem(cartItem);
+
+	            trans.commit();
+	        } catch (Exception e) {
+	            if (trans.isActive()) {
+	                trans.rollback();
+	            }
+	            throw e;
+	        } finally {
+	            em.close();
+	        }
+	    }
+	
 	public static Cart getOrCreateCart(User user) {
         EntityManager em = DBUtil.getEmFactory().createEntityManager();
         EntityTransaction trans = em.getTransaction();

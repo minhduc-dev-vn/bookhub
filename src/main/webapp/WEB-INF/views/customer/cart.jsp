@@ -55,7 +55,7 @@
 
                             <div class="cart-item">
                                 <div class="item-product">
-                                    <c:set var="imgSrc" value="${fn:trim(book.coverImage)}"/>
+                                    <c:set var="imgSrc" value="${fn:trim(item.book.coverImage)}"/>
                                     <img src="${empty item.book.coverImage ? ctx.concat('/assets/images/default-book.png') : imgSrc}"
                                          alt="${item.book.title}" class="item-img">
                                     <div class="item-info">

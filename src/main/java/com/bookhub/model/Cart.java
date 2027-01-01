@@ -33,7 +33,7 @@ public class Cart implements Serializable {
     private LocalDateTime createdAt;
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "cart_id")
+    @JoinColumn(name = "cart_id", nullable = false, updatable = false)
     private List<CartItem> cartItems = new ArrayList<>();
 
     public Cart() {
