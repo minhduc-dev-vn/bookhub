@@ -68,6 +68,15 @@ public class CheckoutServlet extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
+		HttpSession session = request.getSession();
+		String action = request.getParameter("action");
+		User currentUser = (User) session.getAttribute(AuthenticationFilter.SESSION_USER_KEY);
+		checkCurrentUser(request, response, currentUser);
+		if (action.equals("confirm")) {
+			int cartItemId = Integer.parseInt(request.getParameter("cartItemId"));
+			CartService.updateCartItem(cartItemId, 0);
+			doGet(request, response);
+		}
 		doGet(request, response);
 	}
 	

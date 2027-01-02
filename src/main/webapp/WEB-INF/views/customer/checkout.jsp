@@ -30,6 +30,9 @@
                         <span class="checkout-count">${fn:length(requestScope.cart.cartItems)} đầu sách</span>
                     </c:if>
                 </div>
+                <c:if test="${not empty appliedCoupon}">
+			        <input type="hidden" name="appliedCouponId" value="${appliedCoupon.couponId}">
+			    </c:if>
                 <a href="${ctx}/cart" class="checkout-back-link">← Quay lại giỏ hàng</a>
             </div>
 
@@ -98,6 +101,9 @@
                     </c:if>
 
                     <form action="CheckoutServlet" method="post" class="checkout-layout">
+                    	<c:if test="${not empty appliedCoupon}">
+					        <input type="hidden" name="appliedCouponId" value="${appliedCoupon.couponId}">
+					    </c:if>
                         <input type="hidden" name="action" value="confirm">
                         <input type="hidden" name="cartId" value="${requestScope.cart.cartId}">
                         <c:if test="${not empty coupon and couponEligible}">
