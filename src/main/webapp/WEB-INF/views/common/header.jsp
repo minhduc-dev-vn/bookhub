@@ -99,7 +99,7 @@
                               && sessionScope.currentUser.role == 'CUSTOMER'}">
 
                     <a class="bh-header-action-link"
-                       href="${pageContext.request.contextPath}/cart">
+                       href="CartServlet">
 
                         <img src="${pageContext.request.contextPath}/assets/icons/icon-cart.svg"
                              width="22"

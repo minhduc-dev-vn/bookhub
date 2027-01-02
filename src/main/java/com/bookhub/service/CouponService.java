@@ -1,6 +1,7 @@
 package com.bookhub.service;
 
 import com.bookhub.dao.CouponDAO;
+import com.bookhub.model.Cart;
 import com.bookhub.model.Coupon;
 import com.bookhub.model.User;
 
@@ -10,6 +11,21 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class CouponService {
+	
+	public static Coupon getCouponByCouponId(int couponId) {
+		if (couponId == 0) {
+			throw new IllegalArgumentException("Coupon id must be greater than 0");
+		}
+		return CouponDAO.selectById(couponId);
+	}
+	
+	public static List<Coupon> getApplicableCoupon(Cart cart) {
+		List<Coupon> coupons = CouponDAO.selectAvailableCoupons();
+		BigDecimal cartTotalPrice = cart.getTotalPrice();
+		return coupons.stream()
+				.filter(coupon -> cartTotalPrice.compareTo(coupon.getMinOrderAmount()) == 1)
+				.toList();
+	}
 
     public static class CouponApplicationResult implements Serializable {
         private final Coupon coupon;

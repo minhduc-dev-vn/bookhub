@@ -1,6 +1,86 @@
 package com.bookhub.controller.customer;
 
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
+import java.io.IOException;
+import java.util.List;
+
+import com.bookhub.filter.AuthenticationFilter;
+import com.bookhub.model.Cart;
+import com.bookhub.model.Coupon;
+import com.bookhub.model.User;
+import com.bookhub.model.enums.UserRole;
+import com.bookhub.service.CartService;
+import com.bookhub.service.CouponService;
+
+/**
+ * Servlet implementation class CheckourServlet
+ */
+@WebServlet("/CheckoutServlet")
 public class CheckoutServlet extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+    /**
+     * @see HttpServlet#HttpServlet()
+     */
+    public CheckoutServlet() {
+        super();
+        // TODO Auto-generated constructor stub
+    }
+
+	/**
+	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
+	 */
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		// TODO Auto-generated method stub
+		HttpSession session = request.getSession();
+		String couponParam = request.getParameter("appliedCouponId");
+		int couponId = 0;
+		try {
+			couponId = Integer.parseInt(couponParam);
+		} catch (Exception e) {
+			
+		}
+		
+		User currentUser = (User) session.getAttribute(AuthenticationFilter.SESSION_USER_KEY);
+		checkCurrentUser(request, response, currentUser);
+		Cart cart = CartService.getOrCreateCart(currentUser);
+		List<Coupon> coupons = CouponService.getApplicableCoupon(cart);
+		if (couponId != 0) {
+			for(Coupon coupon : coupons) {
+				if(coupon.getCouponId() == couponId) {
+					Coupon appliedCoupon = CouponService.getCouponByCouponId(couponId);
+					request.setAttribute("coupon", appliedCoupon);
+				}
+			}
+		}
+		request.setAttribute("cart", cart);
+		redirectTo(request, response, "/WEB-INF/views/customer/checkout.jsp");
+	}
+
+	/**
+	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
+	 */
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		// TODO Auto-generated method stub
+		doGet(request, response);
+	}
+	
+	private void redirectTo(HttpServletRequest request,HttpServletResponse response, String url) 
+			throws ServletException, IOException {
+		request.getRequestDispatcher(url).forward(request, response);
+	}
+	
+	private void checkCurrentUser(HttpServletRequest request,HttpServletResponse response, User currentUser) 
+			throws ServletException, IOException {
+		if (currentUser == null || currentUser.getRole() == UserRole.ADMIN) {
+			redirectTo(request, response, "/WEB-INF/views/auth/login.jsp");
+		}
+	}
+
 }

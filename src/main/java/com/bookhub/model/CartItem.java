@@ -60,4 +60,8 @@ public class CartItem implements Serializable {
         this.quantity = quantity;
     }
     
+    public BigDecimal getTotalPrice() {
+    	return this.book.getPrice().multiply(BigDecimal.valueOf(this.quantity));
+    }
+    
 }

@@ -32,8 +32,10 @@ public class CartDAO {
 	            if (managedBook == null) {
 	                throw new IllegalArgumentException("Book does not exist");
 	            }
+	            
+	            
 	            CartItem cartItem = new CartItem(managedBook, quantity);
-	            managedCart.addCartItem(cartItem);
+	            managedCart.addOrIncreaseCartItem(cartItem);
 
 	            trans.commit();
 	        } catch (Exception e) {

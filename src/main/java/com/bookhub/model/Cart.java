@@ -1,6 +1,7 @@
 package com.bookhub.model;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -97,12 +98,29 @@ public class Cart implements Serializable {
         }
     }
     
-    public void addCartItem(CartItem cartItem) {
-    	this.cartItems.add(cartItem);
+    public void addOrIncreaseCartItem(CartItem newCartItem) {
+    	boolean increaseFlag = false;
+    	for(CartItem cartItem : this.cartItems) {
+    		if (newCartItem.getBook().getBookId() == cartItem.getBook().getBookId()) {
+    			cartItem.setQuantity(cartItem.getQuantity() + newCartItem.getQuantity());
+    			increaseFlag = true;
+    		}
+    	}
+    	if (!increaseFlag) {
+    		this.cartItems.add(newCartItem);
+    	}
     }
     
     public boolean isExistedBook(Book book) {
     	return this.cartItems.contains(book);
+    }
+    
+    public BigDecimal getTotalPrice() {
+    	BigDecimal totalPrice = new BigDecimal("0");
+    	for(CartItem cartItem : this.cartItems) {
+    		totalPrice = totalPrice.add(cartItem.getTotalPrice());
+    	}
+    	return totalPrice;
     }
     
 }

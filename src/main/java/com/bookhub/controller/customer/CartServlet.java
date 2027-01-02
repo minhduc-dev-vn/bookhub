@@ -3,9 +3,11 @@ package com.bookhub.controller.customer;
 import com.bookhub.dao.CartDAO;
 import com.bookhub.filter.AuthenticationFilter;
 import com.bookhub.model.Cart;
+import com.bookhub.model.Coupon;
 import com.bookhub.model.User;
 import com.bookhub.model.enums.UserRole;
 import com.bookhub.service.CartService;
+import com.bookhub.service.CouponService;
 
 import jakarta.persistence.PersistenceException;
 import jakarta.servlet.ServletException;
@@ -16,6 +18,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
+import java.util.List;
 
 /**
  * Servlet implementation class CartServlet
@@ -38,10 +41,28 @@ public class CartServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		HttpSession session = request.getSession();
+		String couponParam = request.getParameter("appliedCouponId");
+		int couponId = 0;
+		try {
+			couponId = Integer.parseInt(couponParam);
+		} catch (Exception e) {
+			
+		}
+		
 		User currentUser = (User) session.getAttribute(AuthenticationFilter.SESSION_USER_KEY);
 		checkCurrentUser(request, response, currentUser);
 		Cart cart = CartService.getOrCreateCart(currentUser);
+		List<Coupon> coupons = CouponService.getApplicableCoupon(cart);
+		if (couponId != 0) {
+			for(Coupon coupon : coupons) {
+				if(coupon.getCouponId() == couponId) {
+					Coupon appliedCoupon = CouponService.getCouponByCouponId(couponId);
+					request.setAttribute("appliedCoupon", appliedCoupon);
+				}
+			}
+		}
 		request.setAttribute("cart", cart);
+		request.setAttribute("coupons", coupons);
 		redirectTo(request, response, "/WEB-INF/views/customer/cart.jsp");
 	}
 
